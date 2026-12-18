@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이사야 53장 암송 카드</title>
-<meta name="claude:search" content="이사야 53장 1~12절을 NKJV 영어 본문으로 외우는 모바일 암송 카드입니다. 한 화면에 한 절씩 끊어 읽기 표시, 한글 발음, 우리말 뜻, 단어장을 보여 주고, 앞 절부터 이어서 통문장을 입력하면 빠지거나 틀린 단어를 표시해 줍니다. 플래시카드, 성경 암송 도우미, 영어 성경 암기장과 비슷합니다.">
+<meta name="claude:search" content="이사야 53장 1~12절을 NKJV 영어 본문으로 외우는 모바일 암송 카드입니다. 한 화면에 한 절씩 끊어 읽기 표시, 한글 발음, 우리말 뜻, 단어장을 보여 주고, 영어 본문을 줄별·절별로 소리 내어 읽어 주며, 앞 절부터 이어서 통문장을 입력하면 빠지거나 틀린 단어를 표시해 줍니다. 플래시카드, 성경 암송 도우미, 영어 성경 암기장과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -52,7 +52,16 @@ main{padding:14px 16px 96px}
 .link{margin:0 0 12px;font-size:14px;color:var(--soft);border-left:3px solid var(--line);padding-left:10px}
 .link b{font-weight:700;color:var(--ink);margin-right:6px}
 .link i{font:italic 500 16px "Source Serif 4",Georgia,serif;color:var(--ink)}
-.ln{margin:0 0 14px}
+.ln{margin:0 0 14px;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:6px;border-radius:8px}
+.ln>p{grid-column:2}
+.ln.now{background:var(--voc)}
+.say{grid-row:1/span 3;width:36px;height:36px;margin-top:2px;border-radius:50%;border:1.5px solid var(--line);background:transparent;display:grid;place-items:center;padding:0}
+.say svg,.au svg{width:14px;height:14px;fill:currentColor}
+.au{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.au>button{height:44px;border-radius:22px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.au>button#pl{background:var(--ink);color:var(--bg)}
+.au .seg button{height:44px}
+.au.off{display:none}
 .en{font:500 clamp(19px,5.2vw,24px)/1.3 "Source Serif 4",Georgia,serif;margin:0}
 .sl{color:var(--sl);font-style:normal;padding:0 .12em}
 .pr{color:var(--pr);font-weight:500;font-size:15px;margin:2px 0 0}
@@ -206,7 +215,7 @@ const KEY="isa53-cards-v1";
 const $=i=>document.getElementById(i);
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plain=v=>v.L.map(l=>l[0]).join(" ").replace(/\s*\/\s*/g," ").replace(/\s+/g," ").trim();
-let S={cur:1,mode:"full",pr:true,ko:true,scope:"cum",done:[],drafts:{},res:null};
+let S={cur:1,mode:"full",pr:true,ko:true,scope:"cum",done:[],drafts:{},res:null,rate:1};
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
@@ -218,6 +227,26 @@ function fmtEn(t){
     return p;
   }).join('&nbsp;<i class="sl">/</i>');
 }
+
+const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+let talking="",voice=null;
+const PLAY='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg>',STOP='<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9" rx="1"/></svg>';
+const icon=k=>talking&&(k?talking===k:talking==="one")?STOP:PLAY;
+function pickVoice(){if(!TTS)return;const vs=speechSynthesis.getVoices().filter(x=>/^en[-_]/i.test(x.lang));voice=vs.find(x=>/en[-_]US/i.test(x.lang)&&/natural|google|samantha|aria|jenny/i.test(x.name))||vs.find(x=>/en[-_]US/i.test(x.lang))||vs[0]||null}
+if(TTS){pickVoice();speechSynthesis.addEventListener?.("voiceschanged",pickVoice)}
+function mark(i){document.querySelectorAll(".ln.now").forEach(e=>e.classList.remove("now"));if(i!=null)document.querySelector(`.ln[data-i="${i}"]`)?.classList.add("now")}
+function stop(){if(!TTS)return;talking="";speechSynthesis.cancel();mark(null)}
+function speak(kind,parts){
+  stop();talking=kind;render();
+  parts.forEach((pt,k)=>{
+    const u=new SpeechSynthesisUtterance(pt.t);u.lang="en-US";if(voice)u.voice=voice;u.rate=S.rate;
+    u.onstart=()=>mark(pt.v===S.cur?pt.i:null);
+    if(k===parts.length-1)u.onend=u.onerror=()=>{if(talking===kind){talking="";mark(null);render()}};
+    speechSynthesis.speak(u);
+  });
+}
+const chunks=(v,i)=>v.L[i][0].split("/").map(t=>t.trim()).filter(Boolean).map(t=>({t,v:v.n,i}));
+function playVerses(kind,from){const ps=[];for(let n=from;n<=S.cur;n++){const v=V[n-1];v.L.forEach((_,i)=>ps.push(...chunks(v,i)))}speak(kind,ps)}
 
 function render(){
   const v=V[S.cur-1];
@@ -235,7 +264,8 @@ function render(){
   $("card").className=[S.mode,prOn?"":"nopr",S.ko?"":"noko"].join(" ");
   $("card").innerHTML=`<div class="vh"><h2>53:${v.n}</h2><span>${rng}</span></div>
 <p class="link"><b>이어가기</b>${link}</p>
-${v.L.map(l=>`<div class="ln"><p class="en">${fmtEn(l[0])}</p><p class="pr">${esc(l[1])}</p>${l[2]?`<p class="ko">${esc(l[2])}</p>`:""}</div>`).join("")}
+<div class="au${TTS?"":" off"}"><button id="pl" data-k="one">${icon()}${talking==="one"?"멈춤":"이 절 듣기"}</button>${S.cur>1?`<button id="pc" data-k="cum">${icon("cum")}${talking==="cum"?"멈춤":`1–${S.cur}절 이어 듣기`}</button>`:""}<div class="seg" role="group" aria-label="읽기 속도"><button data-r="0.75" aria-pressed="${S.rate===0.75}">느리게</button><button data-r="1" aria-pressed="${S.rate!==0.75}">보통</button></div></div>
+${v.L.map((l,i)=>`<div class="ln" data-i="${i}">${TTS?`<button class="say" data-i="${i}" aria-label="${i+1}번째 줄 듣기">${PLAY}</button>`:""}<p class="en">${fmtEn(l[0])}</p><p class="pr">${esc(l[1])}</p>${l[2]?`<p class="ko">${esc(l[2])}</p>`:""}</div>`).join("")}
 <p class="guide"><b>암송 가이드</b> · ${v.g}</p>
 <details><summary>단어 ${v.W.length}개 보기</summary><dl>${v.W.map(w=>`<dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd>`).join("")}</dl></details>`;
   $("pos").textContent=`${S.cur} / 12`;
@@ -294,7 +324,7 @@ function showRes(){
 <div class="cmp">${r.ops.map(o=>o[0]==="="?esc(o[1]):o[0]==="-"?`<span class="m">${esc(o[1])}</span>`:`<span class="x">${esc(o[1])}</span>`).join(" ")}</div>`;
 }
 
-function go(n){if(n<1||n>12)return;S.cur=n;S.res=null;render();scrollTo({top:0});}
+function go(n){if(n<1||n>12)return;stop();S.cur=n;S.res=null;render();scrollTo({top:0});}
 
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.n)});
 document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{S.mode=b.dataset.m;render()}));
@@ -303,6 +333,12 @@ $("opt-pr").addEventListener("change",e=>{S.pr=e.target.checked;render()});
 $("opt-ko").addEventListener("change",e=>{S.ko=e.target.checked;render()});
 $("rec").addEventListener("input",e=>{S.drafts[S.cur]=e.target.value;save()});
 $("go").addEventListener("click",check);
+$("card").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.r){S.rate=+b.dataset.r;if(talking)stop();render();return}
+  if(b.dataset.k){if(talking===b.dataset.k){stop();render();return}playVerses(b.dataset.k,b.dataset.k==="cum"?1:S.cur);return}
+  if(b.classList.contains("say")){const v=V[S.cur-1];speak("line",chunks(v,+b.dataset.i))}
+});
 $("clr").addEventListener("click",()=>{S.drafts[S.cur]="";S.res=null;render();$("rec").focus()});
 $("pv").addEventListener("click",()=>go(S.cur-1));
 $("nx").addEventListener("click",()=>go(S.cur+1));
