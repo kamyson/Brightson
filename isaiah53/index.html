@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이사야 53장 암송 카드</title>
+<meta name="claude:search" content="이사야 53장 1~12절을 NKJV 영어 본문으로 외우는 모바일 암송 카드입니다. 한 화면에 한 절씩 끊어 읽기 표시, 한글 발음, 우리말 뜻, 단어장을 보여 주고, 앞 절부터 이어서 통문장을 입력하면 빠지거나 틀린 단어를 표시해 줍니다. 플래시카드, 성경 암송 도우미, 영어 성경 암기장과 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1730);
+--ink:light-dark(#0b2a5b,#e6edfb);
+--soft:light-dark(#3a4660,#b3bfd6);
+--band:light-dark(#0b2a5b,#06101f);
+--bandink:#ffffff;
+--pr:light-dark(#4d8a2c,#93cd6c);
+--sl:light-dark(#d61f1f,#ff6f6f);
+--voc:light-dark(#e2ecf8,#13284a);
+--vocw:light-dark(#3f6fb5,#8fb6ee);
+--line:light-dark(#dfe5ee,#22385c);
+--miss:light-dark(#ffe0e0,#5a1820);
+--ok:light-dark(#e6f3dc,#183a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+header{background:var(--band);color:var(--bandink);padding:14px max(16px,env(safe-area-inset-left,0px)) 12px}
+header .in,main{max-width:620px;margin:0 auto}
+h1{font:600 22px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h1 small{font:500 13px "Noto Sans KR",sans-serif;opacity:.8}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips button{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #ffffff55;background:transparent;color:#fff;font-weight:700;font-size:15px;position:relative}
+.chips button.done{background:#ffffff22;border-color:#93cd6c}
+.chips button.done::after{content:"";position:absolute;right:1px;top:1px;width:9px;height:9px;border-radius:50%;background:#93cd6c}
+.chips button[aria-current=true]{background:#fff;color:#0b2a5b;border-color:#fff}
+main{padding:14px 16px 96px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:0 14px;height:40px;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tg{display:inline-flex;align-items:center;gap:6px;font-size:14px;height:40px;padding:0 4px;user-select:none}
+.tg input{width:20px;height:20px;accent-color:var(--pr)}
+.tg.off{opacity:.4}
+.vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 0 6px}
+.vh h2{font:600 34px/1.05 "Source Serif 4",Georgia,serif;margin:0}
+.vh span{font-size:13px;color:var(--soft)}
+.link{margin:0 0 12px;font-size:14px;color:var(--soft);border-left:3px solid var(--line);padding-left:10px}
+.link b{font-weight:700;color:var(--ink);margin-right:6px}
+.link i{font:italic 500 16px "Source Serif 4",Georgia,serif;color:var(--ink)}
+.ln{margin:0 0 14px}
+.en{font:500 clamp(19px,5.2vw,24px)/1.3 "Source Serif 4",Georgia,serif;margin:0}
+.sl{color:var(--sl);font-style:normal;padding:0 .12em}
+.pr{color:var(--pr);font-weight:500;font-size:15px;margin:2px 0 0}
+.ko{font-size:15px;margin:1px 0 0;color:var(--ink)}
+.hide .w{color:transparent;background:var(--line);border-radius:4px}
+.hint .en{letter-spacing:.02em}
+.nopr .pr,.noko .ko{display:none}
+.guide{background:var(--voc);border-radius:10px;padding:10px 12px;margin:4px 0 10px;font-size:15px}
+.guide b{color:var(--vocw)}
+details{border-radius:10px;background:var(--voc);padding:0 12px;margin-bottom:18px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--vocw)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 12px;font-size:14px}
+dt{font:500 16px "Source Serif 4",Georgia,serif;color:var(--vocw)}
+dd{margin:0;align-self:center}
+.chk{border-top:2px solid var(--ink);padding-top:12px}
+.chk .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.chk label{font-weight:700}
+textarea{width:100%;min-height:120px;font:16px/1.45 "Source Serif 4",Georgia,serif;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:transparent;resize:vertical}
+.btns{display:flex;gap:8px;margin-top:8px}
+.btns button,.nav button{height:46px;border-radius:23px;padding:0 20px;font-weight:700;border:1.5px solid var(--ink);background:transparent}
+.btns #go{background:var(--sl);border-color:var(--sl);color:#fff;flex:1}
+#out{margin-top:12px}
+.msg{font-weight:700;margin:0 0 6px}
+.msg.good{color:var(--pr)}
+.msg.bad{color:var(--sl)}
+.iss{margin:0 0 10px;padding-left:18px;font-size:15px}
+.iss i{font:italic 500 16px "Source Serif 4",Georgia,serif}
+.cmp{font:17px/1.6 "Source Serif 4",Georgia,serif;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.cmp .m{background:var(--miss);color:var(--sl);border-radius:3px;padding:0 2px;font-weight:600}
+.cmp .x{text-decoration:line-through;opacity:.55}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-bottom,0px))}
+.nav .in{max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav #nx{background:var(--ink);color:var(--bg);flex:1;max-width:220px}
+.nav #nx.go{background:var(--pr);border-color:var(--pr);color:#fff}
+.nav span{font-size:14px;color:var(--soft)}
+button:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:no-preference){.chips button,.seg button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>이사야 53장 <small>NKJV 통문장 암송</small></h1>
+<div class="chips" id="chips" role="tablist" aria-label="절 선택"></div>
+</div></header>
+
+<main>
+<div class="bar">
+<div class="seg" role="group" aria-label="본문 보기">
+<button id="m-full" data-m="full">전체</button><button id="m-hint" data-m="hint">첫 글자</button><button id="m-hide" data-m="hide">가리기</button>
+</div>
+<label class="tg" id="tg-pr"><input type="checkbox" id="opt-pr"> 발음</label>
+<label class="tg"><input type="checkbox" id="opt-ko"> 우리말</label>
+</div>
+
+<section id="card" aria-live="polite"></section>
+
+<div class="chk">
+<div class="row">
+<label for="rec">통문장 입력</label>
+<div class="seg" role="group" aria-label="확인 범위">
+<button id="s-cum" data-s="cum">처음부터 이어서</button><button id="s-one" data-s="one">이 절만</button>
+</div>
+</div>
+<textarea id="rec" placeholder="보지 않고 통문장을 입력하세요. 음성 입력(키보드 마이크)도 됩니다." autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+<div class="btns"><button id="go">확인</button><button id="clr">지우기</button></div>
+<div id="out"></div>
+</div>
+</main>
+
+<nav class="nav"><div class="in">
+<button id="pv">이전</button><span id="pos"></span><button id="nx">다음</button>
+</div></nav>
+
+<script>
+{
+const V=[
+{n:1,g:"질문 두 개. <b>Who has believed…?</b> 한 번에, 둘째 질문은 And to whom / has the arm of the Lord / been revealed? 세 호흡으로 나눠 말하세요.",
+L:[["Who has believed our report? /","후 해즈 빌리브드 아알 뤼폴트? /","우리의 전한 것을 누가 믿었느뇨"],
+["And to whom / has the arm of the Lord / been revealed?","앤 투 후움 / 해즈 디 앎 어브 더 로올드 / 빈 뤼비을드?","여호와의 팔이 뉘게 나타났느뇨"]],
+W:[["believed","‘믿다’의 과거형"],["report","기록[보고], 전한 것"],["arm","팔"],["revealed","‘드러내다’의 과거형"]]},
+{n:2,g:"자라남(<b>grow up</b>) → 비유 둘(<b>as a tender plant</b> / <b>as a root</b>) → 없음 둘(<b>no form or comeliness</b> / <b>no beauty</b>).",
+L:[["For He shall grow up / before Him / as a tender plant, /","포 히 쉘 그로우 업 / 비포얼 힘 / 애즈 어 텐덜 플랜트 /","그는 주 앞에서 자라나기를 연한 순 같고"],
+["And as a root / out of dry ground. /","앤 애즈 어 루웃 / 아우러브 주롸이 그롸운드 /","마른 땅에서 나온 줄기 같아서"],
+["He has no form / or comeliness; / And when we see Him, /","히 해즈 노우 포옮 / 오얼 컴리네스 / 앤 웬 위 씨 힘 /","고운 모양도 없고 풍채도 없은즉 우리의 보기에"],
+["There is no beauty / that we should desire Him.","데얼 이즈 노우 비유리 / 댓 위 슈드 디자이얼 힘","흠모할 만한 아름다운 것이 없도다"]],
+W:[["comeliness","(용모의)예쁨"],["desire","바라다,원하다"]]},
+{n:3,g:"<b>He is despised</b>로 시작해 <b>He was despised</b>로 끝납니다. 가운데는 Man of sorrows → acquainted with grief → hid our faces 순서.",
+L:[["He is despised / and rejected by men, /","히 이즈 디스파이즈드 / 앤 뤼젝티드 바이 멘 /","그는 멸시를 받아서 사람에게 싫어 버린 바 되었으며"],
+["A Man of sorrows / and acquainted with grief. /","어 매너브 싸아로스 / 앤 어퀘인티드 윗 그뤼프 /","간고를 많이 겪었으며  질고를 아는 자라"],
+["And we hid, / as it were, / our faces from Him; /","앤 위 히드 / 애즈잇 월 / 아알 페이시스 프럼 힘 /","마치 사람들에게 얼굴을 가리우고 보지 않음을 받는 자 같아서"],
+["He was despised, / and we did not esteem Him.","히 워즈 디스파이즈드 / 앤 위 딛 낫 이스티임 힘","멸시를 당하였고 우리도 그를 귀히 여기지 아니하였도다"]],
+W:[["be despised","멸시를 받다"],["be rejected","거부(배척)당하다"],["sorrows","슬픔"],["acquainted with","~을 잘 아는"],["grief","(깊은)슬픔, 비탄"],["as it were","마치 ~인 것처럼"],["esteem","존경하다, 귀하게 여기다"]]},
+{n:4,g:"그분이 하신 일 둘(<b>borne our griefs</b> / <b>carried our sorrows</b>) ↔ 우리의 오해 셋(<b>stricken / Smitten by God / afflicted</b>).",
+L:[["Surely / He has borne our griefs /","슈얼리 / 히 해즈 보온 알 그뤂스 /","그는 실로 우리의 질고를 지고"],
+["And carried our sorrows; /","앤 캐어뤼드 알 싸아로스 /","우리의 슬픔을 당하였거늘"],
+["Yet we esteemed Him /","옛 위 이스티임드 힘 /","우리는 생각하기를 그는"],
+["stricken, / Smitten by God, / and afflicted.","스트뤽큰 / 스밋은 바이 갓 / 앤 어플릭티드","징벌을 받아서 하나님에게 맞으며 고난을 당한다 하였노라"]],
+W:[["has borne","짊어졌다, 감당했다"],["carried","짊어졌다"],["esteem","~로 여기다(간주하다)"],["stricken","~에 시달리는(고통받는)"],["smitten","(감정, 질병 등)에 고통받는"],["afflicted","고통받는"]]},
+{n:5,g:"고난 넷: <b>wounded</b> → <b>bruised</b> → <b>chastisement</b> → <b>stripes</b>. 앞의 셋은 모두 <b>for our ~</b>, 마지막은 <b>we are healed</b>.",
+L:[["But He was wounded / for our transgressions, /","벗 히 워즈 운디드 / 포 아알 츄랜스그뤠션스 /","그가 찔림은 우리의 허물을 인함이요"],
+["He was bruised for our iniquities; /","히 워즈 브루즈드 포 아알 이니퀴리스 /","그가 상함은 우리의 죄악을 인함이라"],
+["The chastisement for our peace / was upon Him, /","더 채스타이즈먼트 포 아알 피스 / 워즈 엎판 힘 /","그가 징계를 받음으로 우리가 평화를 누리고"],
+["And by His stripes / we are healed","앤 바이 히즈 스츄롸잎스 / 위 알 히을드","그가 채찍에 맞음으로 우리가 나음을 입었도다"]],
+W:[["be wounded","상처나다"],["transgressions","허물"],["be bruised","상함을 당하다"],["iniquities","죄악"],["chastisement","징계, 징벌"],["stripes","채찍 자국"],["be healed","회복되다, 나음을 입다"]]},
+{n:6,g:"우리 둘(<b>All we… gone astray</b> / <b>We have turned… his own way</b>) → 주님 하나(<b>the Lord has laid on Him</b>).",
+L:[["All we like sheep have gone astray;/","얼 위 라잌 쉬잎 해브 건 어스츄레이 /","우리는 다 양 같아서 그릇 행하며"],
+["We have turned, / every one, / to his own way; /","위 해브 터언드 / 에브리원 / 투 히즈 오운 웨이 /","각기 제 길로 갔거늘"],
+["And the Lord has laid on Him / the iniquity of us all.","앤 더 로올드 해즈 레이드 안 힘 / 디 이니퀴리 어버스 얼","여호와께서는 우리 무리의 죄악을 그에게 담당시키셨도다"]],
+W:[["sheep","양"],["have gone astray","길을 잃다, 그릇 행하다"],["has laid on","담당시키다, 짐을 지우다"]]},
+{n:7,g:"<b>opened not His mouth</b>가 처음과 끝에 두 번. 사이에 비유 둘: <b>as a lamb</b> / <b>as a sheep</b>.",
+L:[["He was oppressed / and He was afflicted, / Yet He opened not His mouth; /","히 워즈 어프뤠스드 / 앤 히 워즈 어플릭티드 / 옛 히 오우픈드 낫 히즈 마우쓰 /","그가 곤욕을 당하여 괴로울 때에도 그 입을 열지 아니하였음이여"],
+["He was led as a lamb to the slaughter, /","히 워즈 레드 애즈 어 램 투 더 슬라럴 /","마치 도수장으로 끌려가는 어린 양과"],
+["And as a sheep / before its shearers is silent, /","앤 애즈 어 쉬잎 / 비포얼 잇츠 쉬얼스 이즈 사일런트 /","털 깎는 자 앞에 잠잠한 양같이"],
+["So He opened not His mouth.","쏘우 히 오우픈드 낫 히즈 마우쓰","그 입을 열지 아니하였도다"]],
+W:[["be oppressed","학대받다, 곤욕을 당하다"],["slaughter","도살(장)"],["shearers","털 깎는 사람"],["silent","조용한, 잠잠한"]]},
+{n:8,g:"<b>taken from prison and from judgment</b> → 질문 <b>who will declare?</b> → <b>For</b>로 시작하는 두 줄(cut off / transgressions).",
+L:[["He was taken from prison / and from judgment, /","히 워즈 테이큰 프럼 프리즌 / 앤 프럼 저지먼트 /","그가 곤욕과 심문을 당하고 끌려갔으니"],
+["And who will declare His generation? /","앤 후 윌 디클레얼 히즈 제너뤠이션? /","그 세대 중에 누가 생각하기를"],
+["For He was cut off from the land of the living; /","포 히 워즈 커러프 프럼 더 랜더브 더 리빙 /","그가 산 자의 땅에서 끊어짐은"],
+["For the transgressions of My people / He was stricken.","포 더 츄랜스그뤠션스 어브 마이 피이플 / 히 워즈 스트뤽큰","마땅히 형벌받을 내 백성의 허물을 인함이라 하였으리요"]],
+W:[["prison","감옥"],["judgment","판단"],["declare","선언하다, 밝히다"],["generation","세대"]]},
+{n:9,g:"무덤 대구(<b>with the wicked</b> ↔ <b>with the rich</b>) → 이유 둘(<b>Because… no violence</b> / <b>Nor… any deceit</b>).",
+L:[["And they made His grave with the wicked-","앤 데이 메이드 히즈 그뤠이브 윗 더 윅키드-","그 무덤이 악인과 함께 되었으며"],
+["But with the rich at His death,","벗 윗 더 륏치 엣 히즈  데쓰","그 묘실이 부자와 함께 되었도다"],
+["Because He had done no violence,","비커어즈 히 핻 던 노 바일런스","그는 강포를 행치 아니하였고"],
+["Nor was any deceit in His mouth.","노올 워즈 애니 디씨이~린 히즈 마우쓰","그 입에 궤사가 없었으나"]],
+W:[["grave","무덤"],["wicked","악인, 못된, 사악한"],["rich","부자, 부유한"],["death","죽음, 사망"],["violence","강포, 폭행"],["deceit","궤사, 속임수, 사기"]]},
+{n:10,g:"<b>it pleased the Lord</b>로 시작해 <b>the pleasure of the Lord</b>로 끝. 가운데 When You make… → <b>He shall</b> 두 번(see / prolong).",
+L:[["Yet it pleased the Lord to bruise Him; / He has put Him to grief. /","예릿 플리~즈 더 로올드 투 브루즈 힘 / 히 해즈 풋 힘 투 그뤼프 /","여호와께서 그로 상함을 받게 하시기를 원하사 질고를 당케 하셨은즉"],
+["When You make His soul / an offering for sin,/","웬 유 메잌 히즈 쏘올 / 앤 어퍼륑 폴 씬 /","그 영혼을 속건제물로 드리기에 이르면"],
+["He shall see His seed, / He shall prolong His days,/","히 쉘 씨 히즈 씨이드 / 히 쉘 프럴렁 히즈 데이즈 /","그가 그 씨를 보게 되며 그 날은 길 것이요"],
+["And the pleasure of the Lord / shall prosper in His hand.","앤 더 플레졀 어브 더 로올드 / 쉘 프라스펄 인 히즈 핸드","또 그의 손으로 여호와의 뜻을 성취하리로다"]],
+W:[["pleased","기쁘게하다(과거형)"],["put ~to grief","~를 질고(고통)에 처하게 하다"],["offering for sin","속건제물"],["prolong","길게하다, 연장시키다"],["pleasure","기쁨"],["prosper","성취, 성공, 번영"]]},
+{n:11,g:"<b>He shall see… satisfied</b> → <b>By His knowledge</b> → <b>My righteous Servant shall justify many</b> → <b>For He shall bear</b>.",
+L:[["He shall see the labor of His soul, / and be satisfied. /","히 쉘 씨 더 레이벌 어브 히즈 쏘올 / 앤 비 새리스파이드 /","그가 자기 영혼의 수고한 것을 보고 만족하게 여길 것이라"],
+["By His knowledge /","바이 히즈 날리쥐 /",""],
+["My righteous Servant shall justify many, /","마이 롸이쳐스 썰밴트 쉘 저스티파이 매니 /","나의 의로운 종이 자기 지식으로 많은 사람을 의롭게 하며"],
+["For He shall bear their iniquities. /","포 히 쉘 베얼 데얼 이니퀴리스 /","또 그들의 죄악을 친히 담당하리로다"]],
+W:[["labor","노동, 수고한 것"],["servant","종, 하인"],["justify","옳음을 보여주다, 정당화하다"],["bear","참다, 견디다, 담당하다"]]},
+{n:12,g:"<b>Therefore</b> → divide 두 번(<b>Him a portion</b> / <b>the spoil</b>) → <b>Because</b> 뒤 넷: poured out → numbered → bore → made intercession.",
+L:[["Therefore / I will divide Him a portion with the great, /","데얼포얼 / 아이 윌 디바이드 힘 어 포올션 윗 더 그뤠이트 /","그러므로 내가 그에게 존귀한 자와 함께 몫을 받게 하며"],
+["And He shall divide the spoil with the strong, /","앤 히 쉘 디바이드 더 스포일 윗 더 스츄렁 /","강한 자와 함께 탈취한 것을 나누게 하리니"],
+["Because He poured out His soul unto death, /","비커어즈 히 폴다웃 히즈 쏘올 언투 데쓰 /","이는 그가 자기 영혼을 버려 사망에 이르게 하며"],
+["And He was numbered with the transgressors, /","앤 히 워즈 넘벌드 윗 더 츄랜스그뤠썰스 /","범죄자 중 하나로 헤아림을 받았음이니라"],
+["And He bore the sin of many, /","앤 히 보얼 더 씬 어브 매니 /","그러나 그가 많은 사람의 죄를 담당하며"],
+["And made intercession for the transgressors.","앤 메이드 이널쎄션 폴 더 츄랜스그뤠썰스","그러나 그가 많은 사람의 죄를 담당하며 범죄자를 위하여 기도하였느니라"]],
+W:[["portion","부분, 일부,"],["spoil","약탈품, 탈취한 것"],["poured out","쏟아붓다, 비워내다"],["unto death","죽음에 이르기까지"],["transgressor","범죄자, 반역자, 죄인"],["bore (bear의 과거형)","짊어지다, 책임지다, 담당하다"],["made intercession (make intercession)","중보하다, 간청하다"]]}
+];
+
+const KEY="isa53-cards-v1";
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plain=v=>v.L.map(l=>l[0]).join(" ").replace(/\s*\/\s*/g," ").replace(/\s+/g," ").trim();
+let S={cur:1,mode:"full",pr:true,ko:true,scope:"cum",done:[],drafts:{},res:null};
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function fmtEn(t){
+  return t.split("/").map(part=>{
+    let p=esc(part.replace(/\s+$/,""));
+    if(S.mode==="hint")p=p.replace(/[A-Za-z]+/g,w=>w[0]+"_".repeat(w.length-1));
+    if(S.mode==="hide")p=p.replace(/\S+/g,w=>`<span class="w">${w}</span>`);
+    return p;
+  }).join('&nbsp;<i class="sl">/</i>');
+}
+
+function render(){
+  const v=V[S.cur-1];
+  $("chips").innerHTML=V.map(x=>`<button role="tab" aria-current="${x.n===S.cur}" class="${S.done.includes(x.n)?"done":""}" data-n="${x.n}" aria-label="${x.n}절">${x.n}</button>`).join("");
+  document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===S.mode));
+  document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===S.scope));
+  $("s-cum").textContent=S.cur===1?"1절":`1–${S.cur}절 이어서`;
+  $("s-cum").parentElement.style.display=S.cur===1?"none":"";
+  const prOn=S.pr&&S.mode==="full";
+  $("opt-pr").checked=S.pr;$("opt-pr").disabled=S.mode!=="full";$("tg-pr").classList.toggle("off",S.mode!=="full");
+  $("opt-ko").checked=S.ko;
+  let link="시작 구절";
+  if(S.cur>1){const w=plain(V[S.cur-2]).split(" ");link=`<i>… ${esc(w.slice(-6).join(" "))}</i>`;}
+  const rng=S.cur===1?"1절":(S.scope==="cum"?`1–${S.cur}절 이어서 암송`:`${S.cur}절만 암송`);
+  $("card").className=[S.mode,prOn?"":"nopr",S.ko?"":"noko"].join(" ");
+  $("card").innerHTML=`<div class="vh"><h2>53:${v.n}</h2><span>${rng}</span></div>
+<p class="link"><b>이어가기</b>${link}</p>
+${v.L.map(l=>`<div class="ln"><p class="en">${fmtEn(l[0])}</p><p class="pr">${esc(l[1])}</p>${l[2]?`<p class="ko">${esc(l[2])}</p>`:""}</div>`).join("")}
+<p class="guide"><b>암송 가이드</b> · ${v.g}</p>
+<details><summary>단어 ${v.W.length}개 보기</summary><dl>${v.W.map(w=>`<dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd>`).join("")}</dl></details>`;
+  $("pos").textContent=`${S.cur} / 12`;
+  $("pv").disabled=S.cur===1;$("nx").disabled=S.cur===12;
+  $("rec").value=S.drafts[S.cur]||"";
+  $("rec").placeholder=S.cur===1||S.scope==="one"?`${S.cur}절을 보지 않고 입력하세요. 키보드 마이크로 말해도 됩니다.`:`1절부터 ${S.cur}절까지 이어서 입력하세요. 키보드 마이크로 말해도 됩니다.`;
+  showRes();
+  save();
+}
+
+const norm=w=>w.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z']/g,"").replace(/^'+|'+$/g,"");
+const toks=s=>s.split(/[\s\/—–-]+/).map(r=>({r,k:norm(r)})).filter(t=>t.k);
+
+function diff(a,b){
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i].k===b[j].k?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const o=[];let i=0,j=0;
+  while(i<n&&j<m){if(a[i].k===b[j].k){o.push(["=",a[i].r]);i++;j++}else if(L[i+1][j]>=L[i][j+1])o.push(["-",a[i++].r]);else o.push(["+",b[j++].r])}
+  while(i<n)o.push(["-",a[i++].r]);while(j<m)o.push(["+",b[j++].r]);
+  return o;
+}
+
+function check(){
+  const txt=$("rec").value.trim();
+  const from=S.scope==="cum"?1:S.cur;
+  const ref=V.slice(from-1,S.cur).map(plain).join(" ");
+  if(!txt){S.res={empty:true};showRes();return}
+  const ops=diff(toks(ref),toks(txt));
+  const iss=[];let k=0;
+  while(k<ops.length){
+    if(ops[k][0]==="="){k++;continue}
+    const miss=[],ext=[];
+    while(k<ops.length&&ops[k][0]!=="="){(ops[k][0]==="-"?miss:ext).push(ops[k][1]);k++}
+    const cl=a=>{const w=a.map(norm);return w.length>6?w.slice(0,6).join(" ")+" … ("+w.length+"단어)":w.join(" ")};
+    if(miss.length&&ext.length)iss.push(["틀림",cl(ext)+" → "+cl(miss)]);
+    else if(miss.length)iss.push(["빠짐",cl(miss)]);
+    else iss.push(["더 씀",cl(ext)]);
+  }
+  S.res={n:S.cur,scope:S.scope,ops,iss};
+  if(!iss.length){for(let x=from;x<=S.cur;x++)if(!S.done.includes(x))S.done.push(x)}
+  render();
+}
+
+function showRes(){
+  const r=S.res,out=$("out");
+  $("nx").classList.remove("go");
+  if(!r||(r.n&&(r.n!==S.cur||r.scope!==S.scope))){out.innerHTML="";return}
+  if(r.empty){out.innerHTML=`<p class="msg bad">먼저 통문장을 입력해 주세요.</p>`;return}
+  if(!r.iss.length){
+    out.innerHTML=`<p class="msg good">완벽합니다! ${S.cur<12?"다음을 누르면 다음 카드가 열립니다.":"이사야 53장 1–12절 암송을 마쳤습니다."}</p>`;
+    $("nx").classList.add("go");return;
+  }
+  const show=r.iss.slice(0,8);
+  out.innerHTML=`<p class="msg bad">다시 해보세요 · 고칠 곳 ${r.iss.length}군데</p>
+<ul class="iss">${show.map(x=>`<li>${x[0]}: <i>${esc(x[1])}</i></li>`).join("")}${r.iss.length>8?`<li>외 ${r.iss.length-8}군데</li>`:""}</ul>
+<div class="cmp">${r.ops.map(o=>o[0]==="="?esc(o[1]):o[0]==="-"?`<span class="m">${esc(o[1])}</span>`:`<span class="x">${esc(o[1])}</span>`).join(" ")}</div>`;
+}
+
+function go(n){if(n<1||n>12)return;S.cur=n;S.res=null;render();scrollTo({top:0});}
+
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.n)});
+document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{S.mode=b.dataset.m;render()}));
+document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{S.scope=b.dataset.s;render()}));
+$("opt-pr").addEventListener("change",e=>{S.pr=e.target.checked;render()});
+$("opt-ko").addEventListener("change",e=>{S.ko=e.target.checked;render()});
+$("rec").addEventListener("input",e=>{S.drafts[S.cur]=e.target.value;save()});
+$("go").addEventListener("click",check);
+$("clr").addEventListener("click",()=>{S.drafts[S.cur]="";S.res=null;render();$("rec").focus()});
+$("pv").addEventListener("click",()=>go(S.cur-1));
+$("nx").addEventListener("click",()=>go(S.cur+1));
+addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key==="ArrowLeft")go(S.cur-1);if(e.key==="ArrowRight")go(S.cur+1)});
+
+function start(d){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  S=Object.assign(S,saved||{},d&&d.cur?d:{});
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
